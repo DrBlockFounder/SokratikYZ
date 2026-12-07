@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders 2 · Bunu Kim Söylüyor?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.lvlbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lvlbar span{font-weight:700;font-size:.92rem}
+.mock{border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--bg);animation:pop .4s both}
+.mock .bar{background:var(--ink);color:var(--bg);font:700 .86rem var(--disp);padding:7px 14px;display:flex;justify-content:space-between;gap:10px}
+.mock .body{padding:14px;display:grid;gap:8px;font-size:.98rem}
+.mock .meta{font-size:.84rem;color:var(--mute)}
+.mock .msg{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mock .row{display:flex;gap:8px;flex-wrap:wrap}
+.mock .chip{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.88rem}
+.mock .field{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+.mock svg{width:100%;height:auto;border-radius:10px;display:block}
+mark{background:none;color:inherit;border-radius:4px;transition:background .3s;padding:0 2px}
+mark.hl{background:var(--q);color:#101B33}
+.qa{display:grid;gap:10px;min-height:11.5em;align-content:start}
+.qa .bub{animation:pop .35s both}
+.show{justify-self:start;border:2px dashed var(--sea);background:none;color:var(--sea);border-radius:99px;padding:6px 16px;font-weight:700;cursor:pointer}
+.rule{display:grid;gap:8px}
+.rule label{font-weight:700}
+.rule input{border:2px solid var(--sea);background:var(--seasoft);border-radius:12px;padding:10px 12px;width:100%}
+.rule .model{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-weight:600;animation:pop .35s both}
+.rule .model small{display:block;opacity:.7;font-weight:700}
+.direct{background:var(--misssoft);border:2px solid var(--miss);border-radius:18px;padding:22px;display:grid;gap:12px}
+.direct h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.direct ol{margin:0;padding-left:1.3em;display:grid;gap:4px;font-weight:600}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
+#card{width:100%;min-height:230px;border:2px solid var(--q);background:var(--qsoft);border-radius:14px;padding:14px;font-size:.95rem;line-height:1.55;resize:vertical}
+.said{font-size:.9rem;color:var(--sea);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Soru Soran Makine<b>?</b></a>
+  <nav class="site" aria-label="Sayfalar"><a href="index.html">Ders 1</a><a href="ders2.html" class="cur">Ders 2</a><a href="egitici.html">Eğiticiler</a></nav>
+  <nav id="sceneNav" aria-label="Sahneler"></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="mark" aria-hidden="true">?</div>
+  <div class="in">
+    <p class="kicker">Ders 2 · İnternet okuryazarlığı ve güvenliği</p>
+    <h1>Bunu kim söylüyor, <em>benden ne istiyor?</em></h1>
+    <p class="lede">Bu derste sana kural listesi vermiyoruz. Altı sahnede internette her gün karşına çıkan şeyleri Ders 1'deki hamlelerle sorgulayacaksın. Kuralı her sahnenin sonunda sen yazacaksın.</p>
+    <div class="lvlbar" role="group" aria-label="Seviye"><span>Örnekler:</span>
+      <button class="pill" data-lvl="orta" aria-pressed="true">Ortaokul</button>
+      <button class="pill" data-lvl="lise" aria-pressed="false">Lise</button>
+    </div>
+    <div class="who"><span>6 sahne, yaklaşık 25 dakika</span><span>Önce düşün, sonra örnek cevabı aç</span></div>
+  </div>
+</div></section>
+
+<main id="scenes"></main>
+
+<section class="ch"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+  <div class="direct">
+    <h2>Bunu keşfetmeni beklemiyoruz, doğrudan söylüyoruz</h2>
+    <p>Biri seni tehdit ederse, senden fotoğraf ya da gizli tutmanı istediği bir şey isterse, seni rahatsız eden mesajlar atarsa ya da sana çevrim içi zorbalık yaparsa:</p>
+    <ol><li>Cevap verme, tartışmaya girme.</li><li>Ekran görüntüsü al, mesajları silme.</li><li>Kişiyi engelle ve uygulamada şikâyet et.</li><li>Güvendiğin bir yetişkine hemen anlat: ailen, öğretmenin ya da okul rehberlik servisi.</li></ol>
+    <p><strong>Bu senin suçun değil.</strong> Daha önce bir hata yapmış olsan bile anlatmak her zaman doğru adımdır.</p>
+  </div>
+</div></section>
+
+<section class="ch" id="kart"><div class="wrap">
+  <div class="txt">
+    <div class="no">✓</div>
+    <h2>Altı sahneden hangi kuralları çıkardın?</h2>
+    <p>Sahnelerin sonunda yazdığın kurallar burada tek bir kartta toplanıyor. Boş kalan varsa o sahneye dönüp kendi cümlenle yaz. Kartı kopyalayıp defterine, telefonuna ya da öğretmenine gönderebilirsin.</p>
+    <p class="side">Yazdıkların yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p>
+  </div>
+  <div class="card">
+    <textarea id="card" readonly aria-label="Kural kartım"></textarea>
+    <div class="ctl"><button class="next" id="copyCard">Kartı kopyala</button><span class="said" id="said" role="status"></span></div>
+  </div>
+</div></section>
+
+<footer class="end"><div class="wrap">
+  <p><a href="index.html">Ders 1'e dön: yapay zekâ ile Sokratik öğrenme</a> · <a href="egitici.html">Eğitici rehberi</a></p>
+  <p class="by">Hazırlayan: Doç. Dr. Enis Karaarslan · <a href="https://www.linkedin.com/company/105439828/">MSKÜ DTCS Lab</a>. Sahnelerdeki mesajlar, hesaplar ve adresler öğretim amaçlı uydurulmuştur.</p>
+</div></footer>
+
+<script>
+/* =====================================================================
+   SAHNELER. Yeni sahne eklemek için bu diziye bir nesne eklemek yeterlidir.
+   id    : kısa, Türkçe karaktersiz ad (bağlantı ve kayıt için)
+   nav   : üst menüde görünen kısa ad
+   h     : sahne başlığı (soru cümlesi)
+   p     : giriş paragrafı
+   mock  : sorgulanan ekran. Tek metin ya da {orta:'…', lise:'…'}.
+           Vurgulanacak yerler <mark data-k="anahtar">…</mark> ile işaretlenir.
+   steps : [hamle, soru, örnek cevap, [vurgulanacak anahtarlar]]
+           soru ve cevap da {orta, lise} olabilir.
+   rule  : örnek kural
+   ===================================================================== */
+const SCENES=[
+{id:'kaynak',nav:'Kaynak',h:'Herkes paylaşıyorsa doğru mudur?',
+ p:'Bir haber ne kadar çok paylaşılırsa o kadar doğru görünür. Oysa paylaşım sayısı bir kanıt değildir, yalnızca kaç kişinin sorgulamadan ilettiğini gösterir.',
+ mock:{orta:`<div class="bar"><span>7-B Sınıf Grubu</span><span>21.47</span></div><div class="body"><div class="meta"><mark data-k="src">İletildi · birçok kez</mark></div><div class="msg"><mark data-k="claim">Yarın kar yüzünden bütün okullar tatilmiş!!</mark> Valilik açıklamış. <mark data-k="share">Herkese yayın, kimse boşuna gelmesin</mark></div></div>`,
+       lise:`<div class="bar"><span>Akış</span><span>12,4 B paylaşım</span></div><div class="body"><div class="meta"><mark data-k="src">@sinav_haber_34 · 2 sa</mark></div><div class="msg">SON DAKİKA: <mark data-k="claim">Üniversite sınavı bu yıl iki hafta öne alındı!</mark> <mark data-k="src">Kaynak: içeriden güvenilir bir yakınım.</mark> <mark data-k="share">Arkadaşlarını etiketle, haberi olsun</mark></div></div>`},
+ steps:[
+  ['Netleştir','Bu mesaj tam olarak neyi iddia ediyor?',{orta:'Yarın okulların tatil olduğunu. Bunu Valiliğin açıkladığını da söylüyor.',lise:'Sınav tarihinin iki hafta öne alındığını.'},['claim']],
+  ['Kanıt iste','Bunu ilk kim söylemiş? Mesajda resmî bir açıklamaya bağlantı var mı?',{orta:'Yok. Üstünde "iletildi" yazıyor, ilk yazanın kim olduğu belli değil.',lise:'Yok. Kaynak olarak adı bile verilmeyen bir "yakın" gösteriliyor. Hesabı da tanımıyorum.'},['src']],
+  ['Başka açıdan bak','Bu doğru olsaydı başka nerede görürdün?',{orta:'Valiliğin ve okulun kendi sayfasında. Oraya bakabilirim.',lise:'Sınavı yapan kurumun resmî sayfasında ve büyük haber sitelerinde. Hiçbirinde yok.'},[]],
+  ['Sonucu sına','Yanlışsa ve sen de paylaşırsan ne olur?',{orta:'Arkadaşlarım okula gelmez. Yanlışı ben de yaymış olurum.',lise:'İnsanlar çalışma planını bozar, paniğe kapılır. Yanlışı büyütenlerden biri olurum.'},['share']]],
+ rule:'Bir haberi paylaşmadan önce, haberin asıl sahibinin kendi sayfasından doğrularım.'},
+
+{id:'oltalama',nav:'Acele',h:'Acele ettiren mesaj neden acele ettirir?',
+ p:'Dolandırıcılık mesajlarına oltalama denir: yem atılır, tıklaman beklenir. Bu mesajların çoğu aynı duyguya oynar. Hangisi olduğunu bulmaya çalış.',
+ mock:{orta:`<div class="bar"><span>Oyun içi mesaj</span><span>şimdi</span></div><div class="body"><div class="meta">Gönderen: Destek_Ekibi_Resmi</div><div class="msg">Tebrikler! 5000 elmas kazandın. <mark data-k="urg">10 dakika içinde</mark> hesabına giriş yapmazsan ödül başkasına verilecek: <mark data-k="link">oyun-hediye-elmas.example/giris</mark></div></div>`,
+       lise:`<div class="bar"><span>SMS</span><span>14.02</span></div><div class="body"><div class="meta">Gönderen: KARGO-BILGI</div><div class="msg">Paketiniz adres hatası nedeniyle teslim edilemedi. <mark data-k="urg">2 saat içinde</mark> güncellemezseniz iade edilecektir. 9,90 TL işlem ücreti için: <mark data-k="link">kargo-takip-tr.example/odeme</mark></div></div>`},
+ steps:[
+  ['Netleştir','Bu mesaj senden ne yapmanı istiyor?',{orta:'Bağlantıya tıklayıp oyun şifremi girmemi.',lise:'Bağlantıya tıklayıp kart bilgilerimi girmemi.'},['link']],
+  ['Varsayımı sorgula','Neden süre veriyor? Acelen olunca neyi yapamazsın?','Düşünemem, kimseye soramam, kontrol edemem. Belki istenen tam da bu.',['urg']],
+  ['Kanıt iste','Bu adres gerçekten o kuruma mı ait? Nasıl anlarsın?',{orta:'Oyunun gerçek adresi bu değil. Adına benzetilmiş başka bir site.',lise:'Kargo şirketinin kendi adresi bu değil. Tanıdık kelimeler dizilmiş ama alan adı başka.'},['link']],
+  ['Sonucu sına','Mesaj gerçekse, bağlantıya tıklamadan bunu nasıl doğrularsın?',{orta:'Oyunu kendim açarım. Ödül gerçekse orada da görünür.',lise:'Kargo şirketinin uygulamasını ya da sitesini kendim açar, takip numarasına bakarım.'},[]]],
+ rule:'Acele ettiren mesajdaki bağlantıya tıklamam. Kuruma kendi bildiğim yoldan giderim.'},
+
+{id:'parola',nav:'Parola',h:'Senin parolanı kim tahmin edebilir?',
+ p:'Parola sana kolay gelmeli, başkasına zor. Çoğumuz yalnızca ilk yarısını düşünürüz. Aşağıdaki hesap sahibinin yerine geç.',
+ mock:{orta:`<div class="bar"><span>Giriş yap</span><span></span></div><div class="body"><div class="meta">Profil: "Kedim Pamuk ile ben"</div><div class="field">kullanıcı: defne_ve_pamuk</div><div class="field">parola: <mark data-k="pw">pamuk123</mark></div><div class="row"><span class="chip"><mark data-k="reuse">Aynı parola: oyun</mark></span><span class="chip"><mark data-k="reuse">e-posta</mark></span><span class="chip"><mark data-k="reuse">okul sistemi</mark></span></div></div>`,
+       lise:`<div class="bar"><span>Giriş yap</span><span></span></div><div class="body"><div class="meta">Profil: "İstanbul · 11. sınıf"</div><div class="field">kullanıcı: kaan.y</div><div class="field">parola: <mark data-k="pw">Istanbul34</mark></div><div class="row"><span class="chip"><mark data-k="reuse">Aynı parola: e-posta</mark></span><span class="chip"><mark data-k="reuse">sosyal medya</mark></span><span class="chip"><mark data-k="reuse">alışveriş</mark></span><span class="chip"><mark data-k="reuse">oyun</mark></span></div></div>`},
+ steps:[
+  ['Başka açıdan bak','Bu parolayı hesap sahibini tanıyan biri kaç denemede bulur?',{orta:'Kedisinin adını herkes biliyor, profilinde bile yazıyor. Birkaç denemede.',lise:'Yaşadığı şehir profilinde yazıyor. Plaka kodunu eklemek de ilk akla gelen şey.'},['pw']],
+  ['Varsayımı sorgula','Onu hiç tanımayan bir program ne yapar?','En çok kullanılan parolaları ve sözlükteki kelimeleri sırayla dener. Sonuna rakam eklemek de bildiği bir numara.',['pw']],
+  ['Sonucu sına','Bu sitelerden biri saldırıya uğrar ve parolalar sızarsa diğer hesaplara ne olur?','Aynı parola her yerde geçerli. Bir kapı açılınca hepsi açılır, e-posta dahil.',['reuse']],
+  ['Kanıt iste','Uzun ve her yerde farklı parolaları aklında nasıl tutarsın?','Tutamam, tutmam da gerekmiyor. Parola yöneticisi kullanırım. Önemli hesaplarda iki adımlı doğrulamayı açarım, parola çalınsa bile ikinci adım beni korur.',[]]],
+ rule:'Her hesaba ayrı ve uzun bir parola kullanırım. Önemli hesaplarımda iki adımlı doğrulama açıktır.'},
+
+{id:'fotograf',nav:'Fotoğraf',h:'Bir fotoğraf senin hakkında neler anlatır?',
+ p:'Paylaştığın karede yalnızca sen yoksun. Arka plan, etiketler ve açıklama da konuşur. Bir yabancının gözüyle bak.',
+ mock:`<div class="bar"><span>Yeni gönderi</span><span>Herkese açık</span></div><div class="body">
+ <svg viewBox="0 0 320 150" role="img" aria-label="Okul formalı bir öğrencinin sokak tabelası önünde çekilmiş fotoğrafının çizimi"><rect width="320" height="150" fill="var(--seasoft)"/><rect x="0" y="118" width="320" height="32" fill="var(--line)"/><rect x="200" y="30" width="100" height="88" fill="var(--surf)" stroke="var(--ink)" stroke-width="2"/><rect x="214" y="44" width="20" height="20" fill="var(--sea)"/><rect x="264" y="44" width="20" height="20" fill="var(--sea)"/><rect x="238" y="84" width="24" height="34" fill="var(--ink)"/><rect x="40" y="24" width="6" height="96" fill="var(--ink)"/><rect x="20" y="24" width="76" height="24" rx="4" fill="var(--q)" stroke="var(--ink)" stroke-width="2"/><text x="28" y="41" style="font:700 12px sans-serif" fill="#101B33">Çınar Sk.</text><circle cx="140" cy="62" r="16" fill="var(--mute)"/><path d="M112 130 Q114 84 140 82 Q166 84 168 130z" fill="var(--ink)"/><circle cx="152" cy="100" r="6" fill="var(--q)"/></svg>
+ <div class="row"><span class="chip"><mark data-k="uni">Formada okul arması</mark></span><span class="chip"><mark data-k="sign">Tabela: Çınar Sk. No: 12</mark></span><span class="chip"><mark data-k="loc">Konum: Yeşiltepe Parkı</mark></span></div>
+ <div class="msg"><mark data-k="time">Her gün okul çıkışı 16.00'da buradayız</mark> <mark data-k="who">· 1.248 takipçi</mark></div></div>`,
+ steps:[
+  ['Netleştir','Bu karede kişinin kendisinden başka neler görünüyor?','Formasındaki okul arması ve arkadaki sokak tabelası.',['uni','sign']],
+  ['Sonucu sına','Bunları birleştiren bir yabancı ne öğrenir?','Hangi okula gittiğini, hangi sokakta olduğunu ve her gün saat kaçta nerede bulunduğunu.',['loc','time','sign','uni']],
+  ['Varsayımı sorgula','Bu gönderiyi kimler görebiliyor? 1.248 takipçinin hepsini tanıyor mudur?','Hesap herkese açık. Bu kadar kişiyi tanıması mümkün değil.',['who']],
+  ['Kanıt iste','Sonradan silerse gerçekten gider mi?','Biri ekran görüntüsü aldıysa ya da kaydettiyse gitmez. Paylaşmadan önce düşünmek, sonradan silmekten kolay.',[]]],
+ rule:'Paylaşmadan önce karede ne göründüğüne ve kimin göreceğine bakarım. Konumu o an değil, sonradan ve genel olarak paylaşırım.'},
+
+{id:'yapay',nav:'Gerçek mi?',h:'Gözünle gördüğün her şey gerçek midir?',
+ p:'Yapay zekâ bir insanın yüzünü ve sesini taklit eden videolar üretebiliyor. Bunlara derin sahte (deepfake) denir. "Kendi ağzından duydum" artık yeterli bir kanıt değil.',
+ mock:{orta:`<div class="bar"><span>Video</span><span>Sponsorlu</span></div><div class="body"><div class="meta"><mark data-k="acct">@bedava_oyun_parasi · yeni hesap</mark></div><div class="msg">▶ Çok sevilen bir oyun yayıncısının videosu: «İlk 1000 kişiye ücretsiz oyun parası veriyorum. <mark data-k="ask">Aşağıdaki bağlantıya gir, hesabınla giriş yap.</mark>»</div></div>`,
+       lise:`<div class="bar"><span>Video</span><span>Sponsorlu</span></div><div class="body"><div class="meta"><mark data-k="acct">@firsat_kazanc_tr · yeni hesap</mark></div><div class="msg">▶ Tanınmış bir sporcunun videosu: «Bu uygulamaya 100 TL yatırdım, bir haftada on katı oldu. <mark data-k="ask">Siz de bağlantıdan üye olup para yatırın.</mark>»</div></div>`},
+ steps:[
+  ['Kanıt iste','Bu videoyu kim paylaşmış? Videodaki kişinin kendi hesabı mı?','Hayır. Hiç duymadığım, yeni açılmış bir hesap.',['acct']],
+  ['Başka açıdan bak','Bu kişi bunu gerçekten söylediyse başka nerede görürdün?','Kendi resmî hesabında ve haberlerde. Oralarda böyle bir şey yok.',[]],
+  ['Netleştir','Video senden ne yapmanı istiyor?',{orta:'Bir bağlantıya girip oyun hesabımın şifresini yazmamı. Sahne 2 ile aynı yem.',lise:'Bir bağlantıdan üye olup para yatırmamı. Sahne 2 ile aynı yem, ambalajı farklı.'},['ask']],
+  ['Varsayımı sorgula','Yüz ve ses taklit edilebiliyorsa, "gördüm, duydum" demek kanıt olur mu?','Olmaz. Videonun kendisine değil, kimin paylaştığına ve başka güvenilir kaynakta olup olmadığına bakmalıyım.',[]]],
+ rule:'Görmek kanıt değildir. Kimin paylaştığına ve başka güvenilir bir kaynakta olup olmadığına bakarım.'},
+
+{id:'akis',nav:'Akış',h:'Bu video sana neden çıktı?',
+ p:'Akışındaki videoları sen seçmiyorsun, bir öneri algoritması seçiyor. Algoritmanın hedefiyle senin hedefin aynı olmayabilir.',
+ mock:{orta:`<div class="bar"><span>Sana özel</span><span><mark data-k="time">Bugün: 2 sa 14 dk</mark></span></div><div class="body"><div class="msg"><mark data-k="rec">Önerilen:</mark> Oyun videosu, bölüm 41</div><div class="msg"><mark data-k="rec">Önerilen:</mark> Oyun videosu, bölüm 42</div><div class="msg"><mark data-k="rec">Önerilen:</mark> "Bu eşyayı almayan pişman olur"</div><div class="meta"><mark data-k="auto">Sıradaki video 3 saniye içinde başlayacak</mark></div></div>`,
+       lise:`<div class="bar"><span>Sana özel</span><span><mark data-k="time">Bugün: 3 sa 05 dk</mark></span></div><div class="body"><div class="msg"><mark data-k="rec">Önerilen:</mark> "Herkes yanılıyor: asıl gerçek şu"</div><div class="msg"><mark data-k="rec">Önerilen:</mark> Aynı konuda daha sert bir video</div><div class="msg"><mark data-k="rec">Önerilen:</mark> Aynı görüşte üçüncü bir kanal</div><div class="meta"><mark data-k="auto">Sıradaki video 3 saniye içinde başlayacak</mark></div></div>`},
+ steps:[
+  ['Netleştir','Bu videoları sen mi aradın, uygulama mı önerdi?','Hiçbirini aramadım. Hepsi önerildi.',['rec']],
+  ['Varsayımı sorgula','Uygulama neden bunları seçti? Senin burada kalman ona ne kazandırır?','Benzerlerini sonuna kadar izledim. Ben ne kadar kalırsam o kadar çok reklam gösteriyor.',['time']],
+  ['Kanıt iste','Sıradaki video neden kendiliğinden başlıyor?','Durmayı zorlaştırmak için. "Devam edeyim mi?" kararını ben vermemiş oluyorum.',['auto']],
+  ['Başka açıdan bak','Hep aynı tür şeyi görürsen neyi kaçırırsın?',{orta:'Başka konuları, başka ilgi alanlarını. Vaktimin nereye gittiğini de.',lise:'Karşı görüşleri ve başka konuları. Herkesin böyle düşündüğünü sanmaya başlarım.'},[]]],
+ rule:'Akışı ben yönetirim: ne izleyeceğimi kendim ararım, otomatik oynatmayı kapatırım, kendime süre koyarım.'}
+];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let lvl='orta';const pick=x=>typeof x==='string'?x:x[lvl];
+let mine={};try{mine=JSON.parse(localStorage.getItem('ssm-ders2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ssm-ders2',JSON.stringify(mine))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pos={};
+
+$('#sceneNav').innerHTML=SCENES.map((s,i)=>`<a href="#${s.id}">${i+1} ${s.nav}</a>`).join('')+'<a href="#kart">Kartım</a>';
+$('#scenes').innerHTML=SCENES.map((s,i)=>`<section class="ch" id="${s.id}"><div class="wrap">
+  <div class="txt"><div class="no">${i+1}</div><h2>${s.h}</h2><p>${s.p}</p><p class="side">Sağdaki ekranı incele, sonra soruları sırayla yanıtla. Her soruda önce kendi cevabını düşün.</p></div>
+  <div class="stage" data-i="${i}" tabindex="0" aria-label="Sahne ${i+1}: ${s.nav}">
+    <div class="mock"></div><div class="qa"></div>
+    <div class="ctl"><button class="prev">Geri</button><button class="next">İleri</button><span class="count"></span><span class="dots">${'<i></i>'.repeat(s.steps.length+1)}</span></div>
+  </div></div></section>`).join('');
+
+function draw(el,n,keepMock){
+  const i=+el.dataset.i,s=SCENES[i],N=s.steps.length+1;n=Math.max(1,Math.min(N,n));pos[i]=n;
+  if(!keepMock)$('.mock',el).innerHTML=pick(s.mock);
+  const qa=$('.qa',el),st=s.steps[n-1];
+  $$('mark',el).forEach(m=>m.classList.toggle('hl',!!st&&st[3].includes(m.dataset.k)));
+  if(st){qa.innerHTML=`<div class="bub q"><small>Soru ${n} · ${st[0]}</small>${pick(st[1])}</div><button class="show">Düşündüm, örnek cevabı göster</button>`;
+    $('.show',qa).onclick=e=>{e.target.outerHTML=`<div class="bub me"><small>Örnek cevap</small>${pick(st[2])}</div>`};}
+  else{qa.innerHTML=`<div class="rule"><label for="r-${s.id}">Bu sahneden çıkardığın kuralı kendi cümlenle yaz:</label><input id="r-${s.id}" value="${esc(mine[s.id]||'')}" placeholder="Bundan sonra…"><button class="show">Yazdım, örnek kuralı göster</button></div>`;
+    $('input',qa).oninput=e=>{mine[s.id]=e.target.value;save();card()};
+    $('.show',qa).onclick=e=>{e.target.outerHTML=`<div class="model"><small>Örnek kural</small>${s.rule}</div>`};}
+  $$('.dots i',el).forEach((d,k)=>d.classList.toggle('on',k===n-1));
+  $('.prev',el).disabled=n===1;$('.next',el).textContent=n===N?'Baştan':n===N-1?'Kuralı yaz':'İleri';
+  $('.count',el).textContent=`${n} / ${N}`;
+}
+$$('.stage[data-i]').forEach(el=>{
+  const N=SCENES[+el.dataset.i].steps.length+1;
+  $('.prev',el).onclick=()=>draw(el,pos[el.dataset.i]-1,true);
+  $('.next',el).onclick=()=>{const n=pos[el.dataset.i];draw(el,n===N?1:n+1,true)};
+  el.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const n=pos[el.dataset.i];if(e.key==='ArrowRight'){draw(el,n+1,true);e.preventDefault()}if(e.key==='ArrowLeft'){draw(el,n-1,true);e.preventDefault()}});
+  draw(el,1);
+});
+$$('[data-lvl]').forEach(b=>b.onclick=()=>{lvl=b.dataset.lvl;$$('[data-lvl]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.stage[data-i]').forEach(el=>draw(el,1))});
+
+function card(){$('#card').value='İNTERNET KURAL KARTIM\n\n'+SCENES.map((s,i)=>`${i+1}. ${s.nav}: ${(mine[s.id]||'').trim()||'(henüz yazmadım)'}`).join('\n')+'\n\nBir şey beni rahatsız ederse: cevap vermem, ekran görüntüsü alırım, engellerim ve güvendiğim bir yetişkine anlatırım.'}
+card();
+$('#copyCard').onclick=async()=>{const t=$('#card');try{await navigator.clipboard.writeText(t.value);$('#said').textContent='Kopyalandı.'}catch(e){t.focus();t.select();$('#said').textContent='Metin seçildi. Ctrl+C ya da uzun basıp Kopyala ile kopyala.'}};
+$$('#sceneNav a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>

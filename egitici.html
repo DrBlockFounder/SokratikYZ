@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eğitici Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.doc{max-width:900px;margin:0 auto;padding:0 20px;display:grid;gap:44px}
+.doc section{display:grid;gap:14px;scroll-margin-top:60px}
+.doc h2{font-size:clamp(1.6rem,3vw,2.2rem);padding-top:26px;border-top:1px solid var(--line)}
+.doc h3{font-size:1.2rem;margin-top:8px}
+.doc p,.doc li{max-width:70ch}
+.doc ul,.doc ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.tw{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--disp);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.box b{font-family:var(--disp);font-size:1.05rem}
+.myth{border-left:5px solid var(--miss)}.myth b{color:var(--miss)}
+.warn{background:var(--misssoft);border:2px solid var(--miss);border-radius:16px;padding:20px;display:grid;gap:10px}
+.toc{display:flex;gap:6px;flex-wrap:wrap}
+code{background:var(--surf);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.9em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Soru Soran Makine<b>?</b></a>
+  <nav class="site" aria-label="Sayfalar"><a href="index.html">Ders 1</a><a href="ders2.html">Ders 2</a><a href="egitici.html" class="cur">Eğiticiler</a></nav>
+</div></header>
+
+<section class="hero" style="padding-bottom:24px"><div class="wrap"><div class="in">
+  <p class="kicker">Öğretmenler, rehber öğretmenler ve veliler için</p>
+  <h1>Eğitici <em>Rehberi</em></h1>
+  <p class="lede">İki dersin sınıfta nasıl işleneceği, öğrenci tıkandığında sorulacak yedek sorular, sık görülen yanılgılar ve ölçme önerileri. Öğrenci sayfalarında bulunmayan örnek cevaplar ve kurallar burada toplu hâlde yer alır.</p>
+  <nav class="toc" aria-label="İçindekiler"><a class="pill" href="#yontem">Yöntem</a><a class="pill" href="#ders1">Ders 1 planı</a><a class="pill" href="#ders2">Ders 2 planı</a><a class="pill" href="#yanilgi">Yanılgılar</a><a class="pill" href="#olcme">Ölçme</a><a class="pill" href="#hassas">Hassas durumlar</a><a class="pill" href="#ekle">Sahne ekleme</a></nav>
+</div></div></section>
+
+<main class="doc">
+
+<section id="yontem">
+  <h2>Yöntem: sınıfta Sokratik sorgulama</h2>
+  <p>İki ders de aynı ilkeye dayanır: bilgi ya da kural doğrudan verilmez, öğrenci iyi seçilmiş sorularla ona kendisi ulaşır. Eğiticinin işi doğru cevabı söylemek değil, bir sonraki soruyu seçmektir.</p>
+  <div class="grid2">
+    <div class="box"><b>Beş hamle</b><p>Netleştir · Varsayımı sorgula · Kanıt iste · Başka açıdan bak · Sonucu sına. Ders 1'in 3. bölümünde tanıtılır, Ders 2'de her soru bunlardan biriyle etiketlidir.</p></div>
+    <div class="box"><b>Bekleme süresi</b><p>Sorudan sonra en az beş saniye sessiz kalın. İlk parmak kaldırana söz vermek, sınıfın geri kalanının düşünmesini keser. İkili konuşma ("yanındakine anlat") herkesi sürece katar.</p></div>
+    <div class="box"><b>İpucu merdiveni</b><p>Tıkanan öğrenciye sırasıyla: yeni bir soru, küçük bir ipucu, daha kolay benzer bir örnek, en son açıklama. Açıklamadan sonra mutlaka benzer bir soru sorun.</p></div>
+    <div class="box"><b>Yanlış cevap malzemedir</b><p>"Yanlış" demek yerine cevabı bir uç duruma götürün: "Öyleyse şu durumda ne olurdu?" Çelişkiyi öğrencinin bulması, düzeltmenizden daha kalıcıdır.</p></div>
+  </div>
+</section>
+
+<section id="ders1">
+  <h2>Ders 1 planı: yapay zekâ ile Sokratik öğrenme</h2>
+  <p><strong>Hedefler.</strong> Öğrenci (1) cevap veren ile soru soran yapay zekâ kullanımını ayırt eder, (2) beş Sokratik hamleyi tanır, (3) yapay zekâyı Sokratik çalışma arkadaşına çeviren bir istem yazar ve kullanır, (4) yapay zekânın yanılabileceğini bilir ve doğrulama ihtiyacını ifade eder.</p>
+  <div class="tw"><table>
+    <tr><th>Süre</th><th>Etkinlik</th><th>Eğitici ne yapar?</th></tr>
+    <tr><td>5 dk</td><td>Açılış sorusu: "Ödevi yapay zekâya çözdürürsen kim öğrenmiş olur?"</td><td>Cevapları tahtaya yazar, yorum yapmaz. Ders sonunda bu listeye dönülecek.</td></tr>
+    <tr><td>10 dk</td><td>Bölüm 1–3: Sokrates sahnesi, iki yol, beş hamle ve "Sokratik mi?" oyunu</td><td>Sahneleri projeksiyonda ilerletir. Her İleri'den önce "Sence şimdi ne soracak?" diye sorar.</td></tr>
+    <tr><td>10 dk</td><td>Bölüm 4: örnek sohbet (seviyeye göre kesirler ya da serbest düşme)</td><td>İkililere okutur. Yapay zekânın her sorusunda durup öğrencilerin kendi cevabını ister.</td></tr>
+    <tr><td>10 dk</td><td>Bölüm 5: öğrenci kendi dersinden bir konuyla istem oluşturur ve dener</td><td>Araç erişimi yoksa "rolleri değiştir" etkinliğini uygular: bir öğrenci Sokrates olur.</td></tr>
+    <tr><td>5 dk</td><td>Çıkış bileti ve açılış listesine dönüş</td><td>Aşağıdaki üç sorudan birini yazılı toplar.</td></tr>
+  </table></div>
+  <h3>Çıkış bileti soruları</h3>
+  <ul><li>Bugün sana sorulan sorulardan hangisi fikrini değiştirdi? Neden?</li><li>Yapay zekâya "cevabı söyleme" demek sana ne kazandırır, ne kaybettirir?</li><li>Yapay zekânın verdiği bir bilgiyi nasıl doğrularsın? İki yol yaz.</li></ul>
+  <h3>Sınıf etkinlikleri</h3>
+  <div class="grid2">
+    <div class="box"><b>Hata avı</b><p>Tahtaya bilinçli olarak hatalı bir çözüm yazın. Öğrenciler yapay zekâdan yalnızca soru isteyerek hatayı bulsun, hangi sorunun işe yaradığını not etsin.</p></div>
+    <div class="box"><b>Sohbet dökümü teslimi</b><p>Ödev olarak sonucu değil, Sokratik sohbet dökümünü ve sondaki öğrenci özetini isteyin. Değerlendirilen şey düşünme süreci olur.</p></div>
+    <div class="box"><b>Rolleri değiştir</b><p>İkili çalışmada bir öğrenci Sokrates olur ve yalnızca soru sorabilir. Yapay zekâ ancak soru tıkandığında devreye girer.</p></div>
+    <div class="box"><b>Yapay zekâyı sorgula</b><p>Öğrenciler yapay zekâya bildikleri bir konuda soru sorar, cevabı beş hamleyle sınar ve bulabilirlerse bir hata ya da eksik raporlar.</p></div>
+  </div>
+  <p class="side">Araç kullanımı: pek çok yapay zekâ aracının yaş sınırı ve kullanım koşulu vardır. Sınıfta kullanmadan önce aracın koşullarını ve okulunuzun kurallarını kontrol edin. Öğrencilerin ad, adres, fotoğraf gibi kişisel verilerini araçlara girmemesini ders başında hatırlatın. Ortaokulda etkinliği tek ekrandan, sizin hesabınızla yürütmek en güvenli yoldur.</p>
+</section>
+
+<section id="ders2">
+  <h2>Ders 2 planı: internet okuryazarlığı ve güvenliği</h2>
+  <p><strong>Hedefler.</strong> Öğrenci (1) bir içeriğin kaynağını ve amacını sorgular, (2) oltalama mesajlarının ortak işaretlerini tanır, (3) parola ve hesap güvenliği için kendi kuralını gerekçesiyle ifade eder, (4) paylaşımlarının taşıdığı bilgiyi fark eder, (5) yapay zekâ ile üretilmiş içerik ve öneri algoritmaları karşısında doğrulama alışkanlığı geliştirir.</p>
+  <div class="tw"><table>
+    <tr><th>Süre</th><th>Etkinlik</th><th>Eğitici ne yapar?</th></tr>
+    <tr><td>5 dk</td><td>Hatırlatma: beş hamle. Açılış sorusu: "İnternette en son neye inandın, sonra yanlış çıktı?"</td><td>Kendi örneğini de paylaşır. Yanılmanın normal olduğu tonunu kurar.</td></tr>
+    <tr><td>25 dk</td><td>Altı sahne, ikili çalışma. Her sahnede soru okunur, ikili tartışır, sonra örnek cevap açılır.</td><td>Sınıfı dolaşır. Örnek cevabı düşünmeden açan ikililere yedek sorulardan birini sorar.</td></tr>
+    <tr><td>7 dk</td><td>Kural kartı: her öğrenci altı kuralını kendi cümlesiyle tamamlar, birini sınıfla paylaşır.</td><td>Aynı sahne için farklı kuralları yan yana yazar: "Hangisi daha uygulanabilir?"</td></tr>
+    <tr><td>3 dk</td><td>Doğrudan kutu: tehdit, taciz ve zorbalıkta ne yapılır.</td><td>Bu bölümü soru sormadan, açık ve sakin bir dille kendisi okur.</td></tr>
+  </table></div>
+  <p>Süre yetmezse dersi ikiye bölün: ilk derste Sahne 1–3 (kaynak, acele, parola), ikinci derste Sahne 4–6 (fotoğraf, gerçek mi, akış) ve kural kartı.</p>
+  <h3>Sahne anahtarı ve yedek sorular</h3>
+  <div class="tw"><table>
+    <tr><th>Sahne</th><th>Öğrencinin varması beklenen kural</th><th>Tıkanırsa sorun</th></tr>
+    <tr><td>1 Kaynak</td><td>Paylaşmadan önce haberin asıl sahibinin sayfasından doğrula.</td><td>"Bu haberi sana ben söyleseydim bana ne sorardın?" · "Paylaşım sayısı neyi kanıtlar?"</td></tr>
+    <tr><td>2 Acele</td><td>Acele ettiren mesajdaki bağlantıya tıklama, kuruma kendi bildiğin yoldan git.</td><td>"Gerçek bir kurum sana süre verir mi?" · "Bir gün beklesen ne kaybedersin?"</td></tr>
+    <tr><td>3 Parola</td><td>Her hesaba ayrı ve uzun parola, önemli hesaplarda iki adımlı doğrulama.</td><td>"Evinin, dolabının ve bisikletinin anahtarı aynı olsa?" · "Hangi hesabın çalınırsa diğerlerinin şifresi sıfırlanabilir?"</td></tr>
+    <tr><td>4 Fotoğraf</td><td>Paylaşmadan önce karede ne olduğuna ve kimin göreceğine bak.</td><td>"Bu fotoğrafı okulun panosuna asar mıydın?" · "Arkadaşının fotoğrafını ona sormadan paylaşmak?"</td></tr>
+    <tr><td>5 Gerçek mi?</td><td>Görmek kanıt değildir, paylaşana ve başka kaynağa bak.</td><td>"Bu videoyu üretmek kimin işine yarar?" · "Ünlü biri neden tanımadığın bir hesaptan konuşsun?"</td></tr>
+    <tr><td>6 Akış</td><td>Ne izleyeceğini kendin ara, otomatik oynatmayı kapat, süre koy.</td><td>"Uygulama ücretsizse parayı kim, neden ödüyor?" · "Dün izlediklerinden kaçını hatırlıyorsun?"</td></tr>
+  </table></div>
+  <h3>Ek etkinlik: sahte mesajı sen yaz</h3>
+  <p>İkililerden biri kâğıda bir oltalama mesajı yazar (acele, ödül ya da korku içeren). Diğeri yalnızca beş hamleyi kullanarak mesajı sorgular. Sonra rolleri değiştirirler. Mesajı yazan taraf, hangi duyguya oynadığını açıklamak zorundadır. Etkinlik kâğıt üzerinde kalmalı, gerçek kişilere mesaj gönderilmemelidir.</p>
+</section>
+
+<section id="yanilgi">
+  <h2>Sık görülen yanılgılar</h2>
+  <p>Derste bu cümleleri duyarsanız düzeltmek yerine yanındaki soruyu sorun.</p>
+  <div class="grid2">
+    <div class="box myth"><b>"Adres çubuğunda kilit varsa site güvenlidir."</b><p>Kilit yalnızca bağlantının şifreli olduğunu gösterir, sitenin dürüst olduğunu değil. Soru: "Dolandırıcı da kilitli site açabilir mi?"</p></div>
+    <div class="box myth"><b>"Gizli sekmede kimse beni göremez."</b><p>Gizli sekme yalnızca o cihazda geçmiş tutmaz. Site, okul ağı ve internet sağlayıcı yine görür. Soru: "Gizli sekmeden giriş yaptığın site kim olduğunu bilir mi?"</p></div>
+    <div class="box myth"><b>"Sildim, gitti."</b><p>Ekran görüntüsü, yedek ve yeniden paylaşım silmeyle geri alınmaz. Soru: "Silmeden önce kaç kişi görmüş olabilir?"</p></div>
+    <div class="box myth"><b>"Hesabım gizli, o hâlde güvendeyim."</b><p>Takipçiler de ekran görüntüsü alabilir, hesapları da ele geçirilebilir. Soru: "Takipçilerinin kaçını yüz yüze tanıyorsun?"</p></div>
+    <div class="box myth"><b>"Sahte mesajlar yazım hatalarından anlaşılır."</b><p>Yapay zekâ ile kusursuz Türkçe yazılmış oltalama mesajları üretilebiliyor. Soru: "Dili düzgün olsaydı güvenir miydin? Neye bakardın?"</p></div>
+    <div class="box myth"><b>"Yapay zekâ söylediyse doğrudur."</b><p>Yapay zekâ kendinden emin bir dille yanlış bilgi verebilir. Soru: "Bunu ona kim öğretti? Nasıl kontrol ederiz?"</p></div>
+  </div>
+</section>
+
+<section id="olcme">
+  <h2>Ölçme: kural kartı için ölçüt</h2>
+  <p>Not vermek zorunda değilsiniz. Aşağıdaki ölçüt, öğrenciye geri bildirim verirken ortak bir dil sağlar.</p>
+  <div class="tw"><table>
+    <tr><th>Ölçüt</th><th>Gelişmekte</th><th>Yeterli</th><th>İleri</th></tr>
+    <tr><td>Kendi cümlesi</td><td>Örnek kuralı kopyalamış.</td><td>Kendi sözleriyle yazmış.</td><td>Kendi hayatından bir duruma bağlamış.</td></tr>
+    <tr><td>Gerekçe</td><td>Yalnızca "yapma" diyor.</td><td>Nedenini bir cümleyle söylüyor.</td><td>Kuralın işlemediği bir durumu da düşünmüş.</td></tr>
+    <tr><td>Uygulanabilirlik</td><td>Genel bir dilek ("dikkatli olurum").</td><td>Yapılabilir bir davranış tarif ediyor.</td><td>Ne zaman, nasıl yapacağını belirtiyor.</td></tr>
+  </table></div>
+  <p>Kalıcılığı görmek için iki hafta sonra tek bir yeni durum verin (örneğin tanımadığı birinden gelen "ödül kazandın" mesajı) ve yalnızca şunu sorun: "Hangi soruları sorardın?"</p>
+</section>
+
+<section id="hassas">
+  <h2>Hassas durumlar: Sokratik yöntemin sınırı</h2>
+  <div class="warn">
+    <p><strong>Bazı konular keşfettirilmez, doğrudan söylenir.</strong> Çevrim içi taciz, tehdit, şantaj, mahrem görüntü talebi ve siber zorbalıkta öğrenciyi soru zincirine sokmayın. Mesaj açık olmalı: cevap verme, kanıtı sakla, engelle, güvendiğin bir yetişkine anlat, senin suçun değil.</p>
+    <p>Ders sırasında ya da sonrasında bir öğrenci böyle bir yaşantı paylaşırsa:</p>
+    <ul><li>Sakin kalın, dinleyin, suçlayıcı soru sormayın ("Neden cevap verdin?" gibi).</li><li>Sır tutma sözü vermeyin. Onu korumak için doğru kişilere haber vermeniz gerektiğini söyleyin.</li><li>Ayrıntıları sınıf önünde konuşmayın, öğrenciyi okul rehberlik servisine yönlendirin ve okulunuzun bildirim usulünü izleyin.</li><li>Acil bir tehlike varsa 112'yi arayın.</li></ul>
+  </div>
+  <p>Dersi vermeden önce okulunuzdaki bildirim usulünü ve rehberlik servisinin iletişim yolunu öğrenin. Sınıfta bir öğrencinin yaşadığı gerçek olayı örnek olarak kullanmayın, sahnelerdeki kurgusal örneklerle yetinin.</p>
+</section>
+
+<section id="ekle">
+  <h2>Yeni sahne eklemek</h2>
+  <p>Ders 2 zaman içinde genişleyecek şekilde kuruldu. Sahnelerin tamamı <code>ders2.html</code> dosyasındaki <code>SCENES</code> dizisinde durur. Diziye yeni bir nesne eklediğinizde sahne, üst menüdeki bağlantısı ve kural kartındaki satırı kendiliğinden oluşur. Alanların açıklaması dizinin hemen üstündeki notta yer alır.</p>
+  <p>İyi bir sahne için: (1) öğrencinin gerçekten karşılaştığı tek bir ekran seçin, (2) dört soruyu farklı hamlelerden kurun, (3) son soru öğrenciyi yapılabilir bir davranışa götürsün, (4) örnek kuralı tek cümlede tutun. Aday konular: çevrim içi alışveriş ve sahte mağazalar, uygulama izinleri, oyun içi satın alma, ortak kullanılan cihazlar, telif ve kaynak gösterme.</p>
+</section>
+
+</main>
+
+<footer class="end" style="margin-top:44px"><div class="wrap">
+  <p><a href="index.html">Ders 1</a> · <a href="ders2.html">Ders 2</a></p>
+  <p class="by">Hazırlayan: Doç. Dr. Enis Karaarslan · <a href="https://www.linkedin.com/company/105439828/">MSKÜ DTCS Lab</a>. Ders planları öneridir; kendi öğretim programınızdaki kazanımlarla ve okulunuzun kurallarıyla eşleştirerek kullanın.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>

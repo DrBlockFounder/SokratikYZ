@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soru Soran Makine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Plan: her bölüm başlığı bir soru; solda kısa metin, sağda adım adım ilerleyen sahne. Safran = soru, Ege mavisi = düşünen öğrenci. */
+:root{--bg:#EDF0F2;--surf:#FFFFFF;--ink:#101B33;--mute:#55607A;--line:#CBD2DC;--q:#E9A100;--qsoft:#FCEFC9;--sea:#0F6E84;--seasoft:#D8EEF2;--miss:#B8483A;--misssoft:#F6DFDB;
+--disp:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0C1424;--surf:#152038;--ink:#E8ECF4;--mute:#9AA6BE;--line:#2A3857;--q:#F5B82E;--qsoft:#3A2F12;--sea:#5CC2D6;--seasoft:#12323C;--miss:#F08C7C;--misssoft:#3B1E1A}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0C1424;--surf:#152038;--ink:#E8ECF4;--mute:#9AA6BE;--line:#2A3857;--q:#F5B82E;--qsoft:#3A2F12;--sea:#5CC2D6;--seasoft:#12323C;--miss:#F08C7C;--misssoft:#3B1E1A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.06rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.05;letter-spacing:-.02em}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font:800 1rem var(--disp);margin-right:auto}
+.brand b{color:var(--q)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{font-size:.86rem;color:var(--mute);text-decoration:none;padding:4px 9px;border-radius:99px;border:1px solid transparent}
+.top nav a:hover,.top nav a.cur{color:var(--ink);border-color:var(--line);background:var(--surf)}
+.top nav.site a{font-weight:700;color:var(--ink);border-color:var(--line)}.top nav.site a.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero .mark{position:absolute;right:-10px;top:-70px;font:800 30rem/1 var(--disp);color:var(--q);opacity:.9;user-select:none;pointer-events:none;transform:rotate(8deg)}
+.hero .in{position:relative;max-width:720px;display:grid;gap:20px}
+.kicker{font-size:.9rem;font-weight:700;color:var(--sea);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7.5vw,5.2rem);font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--q) 62%)}
+.lede{font-size:1.2rem;max-width:56ch;color:var(--ink)}
+.who{display:flex;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.who span{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+@media (max-width:700px){.hero .mark{font-size:17rem;top:-20px;opacity:.28}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">Soru Soran Makine<b>?</b></div>
+  <nav class="site" aria-label="Sayfalar"><a href="index.html" class="cur">Ders 1</a><a href="ders2.html">Ders 2</a><a href="egitici.html">Eğiticiler</a></nav>
+  <nav id="chNav" aria-label="Bölümler">
+    <a href="#sokrates">1 Sokrates</a><a href="#iki-yol">2 İki yol</a><a href="#hamleler">3 Beş hamle</a><a href="#diyalog">4 Diyalog</a><a href="#istem">5 İstem</a><a href="#merdiven">6 İpucu</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="mark" aria-hidden="true">?</div>
+  <div class="in">
+    <p class="kicker">Yapay zekâ ile Sokratik öğrenme</p>
+    <h1>Cevabı veren değil, <em>soruyu soran</em> makine nasıl olur?</h1>
+    <p class="lede">Yapay zekâya ödevi çözdürmek kolay. Aynı yapay zekâyı, seni düşündüren bir çalışma arkadaşına çevirmek de mümkün. Bunun 2.400 yıllık bir yöntemi var. Altı bölümde, adım adım ilerleyen sahnelerle öğren.</p>
+    <div class="who"><span>Ders 1</span><span>Ortaokul ve lise için</span><span>6 bölüm, yaklaşık 15 dakika</span><span>Her sahnede İleri'ye bas</span></div>
+  </div>
+</div></section>
+
+<style>
+.ch{scroll-margin-top:56px;padding:44px 0;border-top:1px solid var(--line)}
+.ch .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+@media (max-width:860px){.ch .wrap{grid-template-columns:minmax(0,1fr)}}
+.txt{display:grid;gap:16px;max-width:62ch}
+.no{font:800 1rem var(--disp);color:var(--bg);background:var(--ink);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800}
+.txt .side{border-left:4px solid var(--q);padding-left:14px;color:var(--mute);font-size:.98rem}
+.stage{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px;min-width:0}
+.scene{min-height:300px;display:grid;gap:12px;align-content:start}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:1rem;min-height:4.6em}
+.cap b{font-family:var(--disp)}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl button{border:2px solid var(--ink);background:var(--surf);border-radius:99px;padding:7px 18px;font-weight:700;cursor:pointer}
+.ctl .next{background:var(--ink);color:var(--bg)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:all .25s}
+.dots i.on{background:var(--q);width:24px;border-radius:6px}
+.count{font-size:.86rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.js [data-s]{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.js [data-s].on{opacity:1;transform:none;pointer-events:auto}
+</style>
+
+<!-- 1 -->
+<style>
+.agora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.fig{display:grid;justify-items:center;gap:4px;font-weight:700;font-size:.92rem}
+.fig svg{width:92px;height:auto}
+.bub{border-radius:16px;padding:12px 14px;font-size:.98rem;border:2px solid var(--line);background:var(--bg)}
+.bub.q{background:var(--qsoft);border-color:var(--q)}
+.bub small{display:block;font-weight:700;color:var(--mute);margin-bottom:2px}
+.col{display:grid;gap:10px;align-content:end}
+.aha{grid-column:1/-1;background:var(--seasoft);border:2px solid var(--sea);border-radius:14px;padding:12px 14px;font-weight:600}
+</style>
+<section class="ch" id="sokrates"><div class="wrap">
+  <div class="txt">
+    <div class="no">1</div>
+    <h2>Hiç ders anlatmayan bir öğretmen olur mu?</h2>
+    <p>Sokrates MÖ 5. yüzyılda Atina'da yaşadı. Tek satır yazı bırakmadı; onu öğrencisi Platon'un kaleme aldığı konuşmalardan tanıyoruz. Çarşıda, yani agorada dolaşır, insanlara bildiklerinden emin oldukları şeyleri sorardı.</p>
+    <p>Yöntemi basitti: cevap vermek yerine soru sormak. İyi bir soru, karşısındakinin kendi düşüncesindeki boşluğu görmesini sağlar. Sokrates buna <strong>ebelik</strong> derdi: bilgi dışarıdan verilmez, doğmasına yardım edilir.</p>
+    <p class="side">Sağdaki sahne Platon'un <em>Lakhes</em> diyaloğundan kısaltılmış bir uyarlama. Komutan Lakhes cesaretin ne olduğunu bildiğinden emin.</p>
+  </div>
+  <div class="stage" data-stage="agora" tabindex="0" aria-label="Sahne 1: Agorada cesaret üzerine konuşma">
+    <div class="scene agora">
+      <div class="col">
+        <div class="bub" data-s="3"><small>Lakhes</small>Onlar da cesur… Demek tanımım eksikmiş.</div>
+        <div class="bub"><small>Lakhes</small>Cesaret mi? Kolay: savaşta yerinden kıpırdamamak, kaçmamaktır.</div>
+        <div class="fig"><svg viewBox="0 0 92 110" aria-hidden="true"><path d="M30 26 Q46 -6 62 26" fill="var(--miss)"/><circle cx="46" cy="36" r="17" fill="var(--line)"/><path d="M29 30 h34 v8 h-34z" fill="var(--ink)"/><path d="M18 110 Q20 62 46 60 Q72 62 74 110z" fill="var(--ink)"/></svg>Komutan Lakhes</div>
+      </div>
+      <div class="col">
+        <div class="bub q" data-s="2"><small>Sokrates</small>Peki geri çekilirken savaşıp sonunda kazanan askerler korkak mıdır?</div>
+        <div class="fig"><svg viewBox="0 0 92 110" aria-hidden="true"><circle cx="46" cy="34" r="17" fill="var(--line)"/><path d="M31 40 Q46 68 61 40 Q46 48 31 40z" fill="var(--mute)"/><path d="M16 110 Q18 62 46 60 Q74 62 76 110z" fill="var(--q)"/><path d="M30 110 Q40 78 62 64" stroke="var(--ink)" stroke-width="3" fill="none"/></svg>Sokrates</div>
+      </div>
+      <div class="aha" data-s="4">Lakhes bilmediğini fark etti. Öğrenme tam burada başlar: artık hazır cevabı tekrar etmiyor, gerçekten arıyor.</div>
+    </div>
+    <p class="cap"><b>Adım 1.</b> Lakhes bir tanım veriyor ve bundan emin. Sokrates ona yanlış demiyor. İleri'ye bas.</p>
+    <div class="ctl"></div>
+  </div>
+</div></section>
+
+<!-- 2 -->
+<style>
+.task{justify-self:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 18px;font:700 1.05rem var(--disp)}
+.roads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.road{display:grid;gap:8px;align-content:start;border-radius:14px;padding:12px;border:2px dashed var(--line)}
+.road h3{font-size:1.05rem}
+.road .card{border-radius:10px;padding:9px 11px;font-size:.93rem;background:var(--bg)}
+.road.a .card{border-left:5px solid var(--miss)}.road.b .card{border-left:5px solid var(--sea)}
+.road .tag{font-size:.82rem;font-weight:700;border-radius:99px;padding:3px 10px;justify-self:start}
+.road.a .tag{background:var(--misssoft);color:var(--miss)}.road.b .tag{background:var(--seasoft);color:var(--sea)}
+.road .end{font-weight:700}
+</style>
+<section class="ch" id="iki-yol"><div class="wrap">
+  <div class="txt">
+    <div class="no">2</div>
+    <h2>Aynı ödev, iki yapay zekâ: hangisi sana bir şey öğretir?</h2>
+    <p>Yapay zekâ sohbet araçları varsayılan olarak <strong>cevap makinesi</strong> gibi çalışır: sorarsın, yanıtı gelir. Hızlıdır ama düşünme işini o yapar.</p>
+    <p>Aynı araç, ondan istersen <strong>soru makinesi</strong> olur. Bu kez sana küçük sorular sorar, sen dener, yanılır, düzeltirsin. Daha yavaştır. Ama kendi kurduğun bir çözüm aklında kalır, hazır aldığın çözüm kalmaz.</p>
+    <p class="side">Sağdaki iki yol birer örnek senaryodur. Amaç yapay zekâyı yasaklamak değil, onu doğru rolde kullanmak.</p>
+  </div>
+  <div class="stage" data-stage="roads" tabindex="0" aria-label="Sahne 2: Cevap makinesi ve soru makinesi">
+    <div class="scene">
+      <div class="task">Ödev: 1/2 + 1/3 = ?</div>
+      <div class="roads">
+        <div class="road a"><h3>Cevap makinesi</h3>
+          <div class="card" data-s="2">Yapay zekâ: «Cevap 5/6.»</div>
+          <div class="card" data-s="3">Sen: kopyala, yapıştır. Ödev bitti.</div>
+          <div class="tag" data-s="3">Düşünen: yapay zekâ</div>
+          <div class="card end" data-s="4">Sınavda 1/3 + 1/4 çıktı. Nereden başlayacağını bilmiyorsun.</div>
+        </div>
+        <div class="road b"><h3>Soru makinesi</h3>
+          <div class="card" data-s="2">Yapay zekâ: «Yarım dilimle üçte bir dilim aynı boyda mı?»</div>
+          <div class="card" data-s="3">Sen: çizersin, denersin, paydaları eşitlemen gerektiğini bulursun.</div>
+          <div class="tag" data-s="3">Düşünen: sen</div>
+          <div class="card end" data-s="4">Sınavda 1/3 + 1/4 çıktı. Aynı yolu kendin kurarsın.</div>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><b>Adım 1.</b> İki öğrenci aynı ödevle başlıyor: yarım ile üçte biri toplamak.</p>
+    <div class="ctl"></div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<style>
+.claim{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.claim b{font-family:var(--disp)}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stops button{border:2px solid var(--line);background:var(--surf);border-radius:12px;padding:8px 4px;cursor:pointer;display:grid;gap:2px;justify-items:center;font-size:.8rem;font-weight:700;transition:transform .25s,background .25s}
+.stops button span{font:800 1.3rem var(--disp)}
+.stops button.on{background:var(--q);border-color:var(--q);color:#101B33;transform:translateY(-6px)}
+.move{display:grid;gap:8px}
+.move h3{font-size:1.3rem}
+.move .ask{background:var(--qsoft);border:2px solid var(--q);border-radius:14px;padding:12px 14px;font-weight:600}
+.move .note{color:var(--mute);font-size:.95rem}
+@media (max-width:480px){.stops button{font-size:.66rem}}
+.game{grid-column:1/-1;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px}
+.game h3{font-size:1.4rem}
+.gi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gi q{quotes:"«" "»";font-weight:600}
+.gi .bt{display:flex;gap:6px}
+.gi button{border:2px solid var(--ink);background:var(--surf);border-radius:99px;padding:4px 14px;font-weight:700;cursor:pointer;font-size:.9rem}
+.gi button.ok{background:var(--sea);border-color:var(--sea);color:var(--surf)}
+.gi button.bad{background:var(--miss);border-color:var(--miss);color:var(--surf)}
+.gi .why{grid-column:1/-1;font-size:.93rem;color:var(--mute)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.gi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="hamleler"><div class="wrap">
+  <div class="txt">
+    <div class="no">3</div>
+    <h2>İyi bir soru neye benzer?</h2>
+    <p>Sokratik bir soru bilgi yoklamaz («Türkiye'nin başkenti neresi?» değildir). Düşünceyi bir adım ileri iter. Beş temel hamle vardır ve her biri farklı bir kapıyı açar.</p>
+    <p>Sağdaki sahnede hepsi tek bir iddia üzerinde deneniyor. İddia kulağa doğru geliyor; sorular onu nereye götürüyor, izle.</p>
+    <p class="side">Bu beş hamleyi yalnızca yapay zekâ kullanmaz. Sen de arkadaşına, ders kitabına, hatta yapay zekânın kendisine sorabilirsin.</p>
+  </div>
+  <div class="stage" data-stage="moves" tabindex="0" aria-label="Sahne 3: Beş Sokratik hamle">
+    <div class="scene">
+      <div class="claim"><b>İddia:</b> «Bitkiler büyümek için gereken maddeyi topraktan alır.»</div>
+      <div class="stops" role="group" aria-label="Hamleler">
+        <button data-go="1" class="on"><span>1</span>Netleştir</button><button data-go="2"><span>2</span>Varsayım</button><button data-go="3"><span>3</span>Kanıt</button><button data-go="4"><span>4</span>Başka açı</button><button data-go="5"><span>5</span>Sonuç</button>
+      </div>
+      <div class="move" id="moveBox">
+        <h3>Netleştir</h3>
+        <p class="ask">«Madde derken neyi kastediyorsun? Ağacın gövdesini oluşturan şeyi mi?»</p>
+        <p class="note">Önce ne konuştuğumuzdan emin oluruz. Bulanık bir iddia sınanamaz.</p>
+      </div>
+    </div>
+    <p class="cap"><b>Hamle 1 / 5.</b> Her hamlede sorunun türü değişiyor. İleri'ye bas ya da bir hamleye dokun.</p>
+    <div class="ctl"></div>
+  </div>
+  <div class="game">
+    <h3>Dene: bu cümle Sokratik mi?</h3>
+    <p>Her cümle için bir düğmeye bas. <span class="score" id="score">0 / 5 doğru</span></p>
+    <div id="gameList"></div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<style>
+.lvl{display:flex;gap:6px;flex-wrap:wrap}
+.lvl button{border:2px solid var(--ink);background:var(--surf);border-radius:99px;padding:6px 16px;font-weight:700;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.talk{grid-template-columns:minmax(0,1fr)}}
+.chat{display:grid;gap:8px;align-content:start;max-height:380px;overflow-y:auto;padding-right:4px}
+.msg{border-radius:14px;padding:9px 12px;font-size:.93rem;max-width:94%;animation:pop .4s both}
+.msg small{display:block;font-weight:700;font-size:.78rem;margin-bottom:1px}
+.msg.me{background:var(--seasoft);justify-self:end;border-bottom-right-radius:4px}.msg.me small{color:var(--sea)}
+.msg.ai{background:var(--qsoft);justify-self:start;border-bottom-left-radius:4px;border:1.5px solid var(--q)}
+.msg.old{opacity:.55}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.viz{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:center;min-height:240px;animation:pop .4s both}
+.viz svg{width:100%;height:auto}
+.viz .t{font:600 13px var(--body);fill:var(--ink)}.viz .tm{font:600 12px var(--body);fill:var(--mute)}
+.bar{display:grid;gap:3px;height:34px}
+.bar i{border:2px solid var(--ink);border-radius:5px;background:var(--surf)}
+.bar i.f1{background:var(--q)}.bar i.f2{background:var(--sea)}
+.bl{font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.vnote{font-size:.9rem;font-weight:600;color:var(--miss)}.vnote.good{color:var(--sea)}
+.drop{animation:drop 1.1s cubic-bezier(.5,0,1,.6) both}.drop.slow{animation-duration:2.6s;animation-timing-function:linear}
+@keyframes drop{from{transform:translateY(-110px)}}
+</style>
+<section class="ch" id="diyalog"><div class="wrap">
+  <div class="txt">
+    <div class="no">4</div>
+    <h2>Gerçek bir Sokratik sohbet nasıl ilerler?</h2>
+    <p>Seviyeni seç ve sohbeti adım adım izle. Solda konuşma, sağda öğrencinin kafasında olup biten var.</p>
+    <p>Dikkat et: yapay zekâ hiçbir adımda «yanlış» demiyor ve cevabı söylemiyor. Öğrencinin kendi kuralını bir uç duruma götürüyor, çelişkiyi öğrenci buluyor.</p>
+    <div class="lvl" role="group" aria-label="Seviye">
+      <button data-lvl="orta" aria-pressed="true">Ortaokul: kesirler</button>
+      <button data-lvl="lise" aria-pressed="false">Lise: serbest düşme</button>
+    </div>
+    <p class="side">Bunlar örnek olarak yazılmış sohbetlerdir. Gerçek sohbetin senin cevaplarına göre başka yöne gidebilir, öyle de olmalı.</p>
+  </div>
+  <div class="stage" data-stage="talk" tabindex="0" aria-label="Sahne 4: Örnek Sokratik sohbet">
+    <div class="scene talk">
+      <div class="chat" id="chat"><div class="msg me"><small>Öğrenci</small>1/2 + 1/3 işlemini yaptım, 2/5 buldum. Doğru mu?</div></div>
+      <div class="viz" id="viz"></div>
+    </div>
+    <p class="cap"><b>Adım 1.</b> Öğrenci payları ve paydaları ayrı ayrı toplamış. Çok yaygın bir hata.</p>
+    <div class="ctl"></div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<style>
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form label{display:grid;gap:3px;font-size:.86rem;font-weight:700}
+.form input,.form select{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;width:100%;font-weight:400}
+#prompt{width:100%;min-height:330px;border:2px solid var(--q);background:var(--qsoft);border-radius:14px;padding:14px;font-size:.93rem;line-height:1.5;resize:vertical}
+.ctl .copy{border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 20px;font-weight:700;cursor:pointer}
+.quick{display:grid;gap:8px}
+.quick button{text-align:left;border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.quick button b{font-family:var(--disp)}.quick button span{font-size:.9rem;color:var(--mute)}
+.said{font-size:.9rem;color:var(--sea);font-weight:700;min-height:1.4em}
+@media (max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="istem"><div class="wrap">
+  <div class="txt">
+    <div class="no">5</div>
+    <h2>Yapay zekâna Sokrates olmayı nasıl öğretirsin?</h2>
+    <p>Sırrı ilk mesajda. Yapay zekâya ne istediğini anlatan bu metne <strong>istem</strong> (prompt) denir. Sohbetin başında rolünü ve kurallarını yazarsan, cevap makinesi soru makinesine döner.</p>
+    <p>Sağdaki kutuları doldur, istem kendiliğinden oluşsun. Kopyala ve kullandığın yapay zekâ sohbet aracına ilk mesaj olarak yapıştır.</p>
+    <div class="quick" id="quick">
+      <button data-q="0"><b>Ödevimi kontrol et, cevabı söyleme</b><span>Çözdüğün soruyu yapıştır, hatayı kendin bul.</span></button>
+      <button data-q="1"><b>Sınav öncesi beni sorgula</b><span>Konuyu anlattır, eksiklerini görsün.</span></button>
+      <button data-q="2"><b>Fikrimi çürütmeye çalış</b><span>Kompozisyon ve münazara için karşı sorular.</span></button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="form">
+      <label for="fLvl">Seviyem<select id="fLvl"><option value="ortaokul">Ortaokul (5–8. sınıf)</option><option value="lise">Lise (9–12. sınıf)</option></select></label>
+      <label for="fDers">Ders<input id="fDers" value="Matematik"></label>
+      <label for="fKonu" style="grid-column:1/-1">Konu<input id="fKonu" value="kesirlerde toplama"></label>
+    </div>
+    <textarea id="prompt" readonly aria-label="Oluşan istem"></textarea>
+    <div class="ctl"><button class="copy" id="copyBtn">İstemi kopyala</button><span class="said" id="said" role="status"></span></div>
+  </div>
+</div></section>
+
+<!-- 6 -->
+<style>
+.ladder{display:grid;gap:8px;align-content:end;min-height:230px}
+.rung{border:2px solid var(--line);border-radius:12px;padding:9px 14px;display:flex;gap:10px;align-items:baseline;transition:all .3s;background:var(--surf)}
+.rung b{font:800 1.1rem var(--disp)}
+.rung:nth-child(1){width:55%}.rung:nth-child(2){width:70%}.rung:nth-child(3){width:85%}.rung:nth-child(4){width:100%}
+.rung.on{background:var(--q);border-color:var(--q);color:#101B33}
+.rung.done{border-color:var(--q)}
+.say{background:var(--qsoft);border:1.5px solid var(--q);border-radius:14px;padding:10px 14px;font-weight:600}
+.rules{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}.rung{width:100%!important}}
+.rule{border-top:4px solid var(--ink);padding-top:10px;display:grid;gap:6px;align-content:start}
+.rule h3{font-size:1.2rem}
+.rule p{font-size:.97rem;color:var(--mute)}
+</style>
+<section class="ch" id="merdiven"><div class="wrap">
+  <div class="txt">
+    <div class="no">6</div>
+    <h2>Takılıp kalırsan ne olacak?</h2>
+    <p>Sokratik öğrenme işkence değildir. Soru üstüne soru sorulup hiç yardım gelmezse insan bırakır. İyi bir çalışma arkadaşı yardımı <strong>basamak basamak</strong> artırır: önce soru, olmazsa küçük bir ipucu, sonra benzer bir örnek. Açıklama en son gelir.</p>
+    <p>Bölüm 5'teki istem bu merdiveni içeriyor. Yine de sohbetin ortasında «bana bir ipucu ver ama çözümü söyleme» demek her zaman senin hakkın.</p>
+  </div>
+  <div class="stage" data-stage="ladder" tabindex="0" aria-label="Sahne 6: İpucu merdiveni">
+    <div class="scene">
+      <div class="ladder" id="ladder">
+        <div class="rung on"><b>1</b>Soru</div><div class="rung"><b>2</b>Küçük ipucu</div><div class="rung"><b>3</b>Benzer, daha kolay örnek</div><div class="rung"><b>4</b>Açıklama ve yeni bir soru</div>
+      </div>
+      <p class="say" id="say">«2/5, yarımdan büyük mü, küçük mü?»</p>
+    </div>
+    <p class="cap"><b>Basamak 1.</b> Önce yalnızca bir soru. Çoğu zaman bu yeter.</p>
+    <div class="ctl"></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><h3>Yapay zekâ da yanılır</h3><p>Kendinden emin bir dille yanlış bilgi verebilir. Ona da Sokrates gibi davran: «Bunu nereden biliyorsun?» diye sor, sonucu ders kitabından ya da öğretmeninden doğrula.</p></div>
+    <div class="rule"><h3>Zorlanmak işin parçası</h3><p>Bir soruda birkaç dakika uğraşmak boşa geçmiş zaman değildir. Aklında kalan şey, uğraşarak bulduğundur. Hemen «cevabı söyle» demeden önce bir deneme daha yap.</p></div>
+    <div class="rule"><h3>Güvenli kullan</h3><p>Adını, adresini, okulunu, fotoğrafını yazma. Pek çok aracın yaş sınırı vardır; ortaokuldaysan öğretmeninle ya da ailenle birlikte kullan.</p></div>
+  </div>
+</div></section>
+
+<style>
+.end{padding:40px 0 60px;border-top:1px solid var(--line)}
+.end .wrap{display:grid;gap:22px}
+.card3 a{color:var(--sea);font-weight:700;display:block;margin-top:6px}
+.card3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.card3{grid-template-columns:minmax(0,1fr)}}
+.card3 div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.97rem}
+.card3 b{font-family:var(--disp);display:block;margin-bottom:4px}
+.by{font-size:.9rem;color:var(--mute)}.by a{color:var(--sea)}
+</style>
+<footer class="end"><div class="wrap">
+  <h2>Sırada ne var?</h2>
+  <div class="card3">
+    <div><b>Ders 2: Bunu kim söylüyor, benden ne istiyor?</b>Aynı beş hamleyle interneti sorgula: viral haberler, oltalama mesajları, parolalar, paylaşımlar. <a href="ders2.html">Ders 2'ye geç</a></div>
+    <div><b>Eğitici rehberi</b>Öğretmenler ve veliler için ders planları, yedek sorular, sık görülen yanılgılar ve ölçme önerileri. <a href="egitici.html">Rehberi aç</a></div>
+  </div>
+  <p class="by">Hazırlayan: Doç. Dr. Enis Karaarslan · <a href="https://www.linkedin.com/company/105439828/">MSKÜ DTCS Lab</a>. Lakhes sahnesi Platon'un diyaloğundan, serbest düşme sohbeti Galileo'nun düşünce deneyinden uyarlanmıştır. Sohbet örnekleri öğretim amaçlı kurgulanmıştır.</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cap=(k,i,t)=>`<b>${k} ${i}.</b> ${t}`;
+
+/* ---------- 3: hamleler ---------- */
+const MOVES=[
+ ['Netleştir','Madde derken neyi kastediyorsun? Ağacın gövdesini oluşturan şeyi mi?','Önce ne konuştuğumuzdan emin oluruz. Bulanık bir iddia sınanamaz.'],
+ ['Varsayımı sorgula','Öyleyse ağaç büyüdükçe saksıdaki toprak azalmalı, değil mi?','İddianın sessizce kabul ettiği şeyi görünür kılarız.'],
+ ['Kanıt iste','Bunu nasıl ölçerdik? Toprağı ve ağacı tartsak ne görürdük?','Van Helmont 1600\'lerde denedi: beş yılda söğüt onlarca kilo ağırlaştı, saksıdaki toprak neredeyse hiç azalmadı.'],
+ ['Başka açıdan bak','Topraktan gelmiyorsa nereden gelebilir? Sudan mı, havadan mı, ışıktan mı?','Tek açıklamaya takılmayız, seçenekleri yan yana koyarız.'],
+ ['Sonucu sına','Hava önemliyse, bitkiyi havası değişmeyen kapalı bir kavanozda bırakırsak ne olur?','Fikir doğruysa başka neyin doğru olması gerektiğine bakarız. Bugün biliyoruz: bitki gövdesinin çoğu havadaki karbondioksit ve sudan, ışık enerjisiyle yapılır.']];
+/* ---------- 4: sohbetler ---------- */
+const bar=(n,fill,label)=>`<div><div class="bl">${label}</div><div class="bar" style="grid-template-columns:repeat(${n},1fr);width:${fill.w||100}%">${Array.from({length:n},(_,i)=>`<i class="${fill[i]||''}"></i>`).join('')}</div></div>`;
+const F=(n,a,b=0)=>{const o={};for(let i=0;i<a;i++)o[i]='f1';for(let i=a;i<a+b;i++)o[i]='f2';return o};
+const svg=b=>`<svg viewBox="0 0 320 200" role="img">${b}<line x1="10" y1="182" x2="310" y2="182" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>`;
+const feather=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-25)"><ellipse rx="22" ry="7" fill="var(--sea)"/><line x1="-26" x2="26" stroke="var(--ink)" stroke-width="2"/></g>`;
+const TALK={
+ orta:[
+  {m:[['me','1/2 + 1/3 işlemini yaptım, 2/5 buldum. Doğru mu?']],c:'Öğrenci payları ve paydaları ayrı ayrı toplamış. Çok yaygın bir hata.',
+   v:()=>bar(2,F(1),'1/2')+bar(3,F(0,1),'1/3')+`<div class="bl">= 2/5 ?</div>`},
+  {m:[['ai','Birlikte bakalım. Sence 2/5, yarımdan büyük mü, küçük mü?']],c:'Yapay zekâ «yanlış» demiyor. Öğrencinin sonucunu bildiği bir şeyle kıyaslatıyor.',
+   v:()=>bar(2,F(1),'1/2')+bar(5,F(2),'2/5')},
+  {m:[['me','Küçük… Ama ben yarıma bir şey eklemiştim. Nasıl küçülür ki?']],c:'Çelişkiyi öğrenci kendisi gördü. Sokrates\'in Lakhes\'e yaptığı şeyin aynısı.',
+   v:()=>bar(2,F(1),'1/2')+bar(5,F(2),'2/5')+`<p class="vnote">Bir şey ekledim ama sonuç küçüldü. Burada bir sorun var.</p>`},
+  {m:[['ai','Güzel yakaladın. Yarımı ve üçte biri aynı boyda dilimlerle anlatabilir misin?']],c:'Şimdi yönlendiren bir soru: çözüm yolunu söylemiyor, kapıyı gösteriyor.',
+   v:()=>bar(6,F(3),'1/2 = 3/6')+bar(6,F(0,2),'1/3 = 2/6')},
+  {m:[['me','Altıda birlerle olur: 3/6 ve 2/6. Toplarsam 5/6!']],c:'Cevabı öğrenci buldu. Bu yüzden unutması zor.',
+   v:()=>bar(6,F(3,2),'3/6 + 2/6 = 5/6')+`<p class="vnote good">Yarımdan büyük. Bu kez mantıklı.</p>`},
+  {m:[['ai','Peki ilk yönteminde ne ters gitmişti? Kendi cümlenle anlat.'],['me','Dilimler eşit değilken üsttekileri ve alttakileri ayrı ayrı topladım. Önce dilimleri eşitlemem gerekiyormuş.']],c:'Son hamle: öğrendiğini kendi sözleriyle özetlemek. Bilgi böyle yerleşir.',
+   v:()=>bar(6,F(3,2),'5/6')+`<p class="vnote good">Kural: önce paydaları eşitle, sonra payları topla.</p>`}],
+ lise:[
+  {m:[['me','Ağır cisimler daha hızlı düşer, değil mi? Taş tüyden hızlı düşüyor sonuçta.']],c:'Günlük gözleme dayanan, kulağa doğru gelen bir kural. Aristoteles de böyle düşünüyordu.',
+   v:()=>svg(`<g class="drop"><circle cx="100" cy="164" r="16" fill="var(--ink)"/></g><g class="drop slow">${feather(220,90)}</g><text class="t" x="82" y="24">taş</text><text class="t" x="205" y="24">tüy</text>`)},
+  {m:[['ai','Bir düşünce deneyi yapalım. Ağır bir gülleyi hafif bir bilyeye iple bağlayıp bıraksak, senin kuralına göre bilye gülleyi nasıl etkiler?']],c:'Yapay zekâ kuralı çürütmüyor. Kuralı ciddiye alıp bir uç duruma götürüyor.',
+   v:()=>svg(`<line x1="160" y1="70" x2="160" y2="132" stroke="var(--ink)" stroke-width="2"/><circle cx="160" cy="60" r="24" fill="var(--ink)"/><circle cx="160" cy="138" r="9" fill="var(--q)"/><text class="t" x="196" y="64">gülle</text><text class="t" x="180" y="142">bilye</text><text x="60" y="110" style="font:800 60px var(--disp)" fill="var(--q)">?</text>`)},
+  {m:[['me','Bilye daha yavaş düşmek ister, ipi gerer ve gülleyi frenler. Yani ikili, tek başına gülleden yavaş düşer.']],c:'Öğrenci kendi kuralından ilk sonucu çıkardı.',
+   v:()=>svg(`<line x1="160" y1="70" x2="160" y2="132" stroke="var(--ink)" stroke-width="2"/><circle cx="160" cy="60" r="24" fill="var(--ink)"/><circle cx="160" cy="138" r="9" fill="var(--q)"/><path d="M196 140 v-34 m-7 9 l7 -9 l7 9" stroke="var(--miss)" stroke-width="3" fill="none"/><text class="t" x="210" y="126">frenler</text><text class="t" x="14" y="24">Sonuç 1: gülleden YAVAŞ</text>`)},
+  {m:[['ai','Peki bağlı ikili, toplamda gülleden ağır mı, hafif mi?'],['me','Daha ağır. O zaman kurala göre daha hızlı düşmeli… Ama az önce daha yavaş dedim. İkisi birden olamaz!']],c:'Aynı kural iki zıt sonuç verdi. Çelişkiyi yine öğrenci buldu.',
+   v:()=>svg(`<rect x="14" y="40" width="130" height="44" rx="10" fill="var(--misssoft)" stroke="var(--miss)" stroke-width="2"/><text class="t" x="24" y="60">Sonuç 1</text><text class="tm" x="24" y="76">gülleden yavaş</text><rect x="176" y="40" width="130" height="44" rx="10" fill="var(--misssoft)" stroke="var(--miss)" stroke-width="2"/><text class="t" x="186" y="60">Sonuç 2</text><text class="tm" x="186" y="76">gülleden hızlı</text><text x="149" y="72" style="font:800 26px var(--disp)" fill="var(--miss)">≠</text><text class="t" x="96" y="130">Kural kendisiyle çelişiyor</text>`)},
+  {m:[['ai','Bu çelişkiden çıkmanın bir yolu var mı? Hangi varsayımdan vazgeçmek gerekir?'],['me','Düşme hızı ağırlığa bağlı olmamalı. Hava olmasa hepsi aynı anda düşer. Tüyü yavaşlatan ağırlığı değil, hava direnci!']],c:'Galileo aynı düşünce deneyiyle aynı sonuca varmıştı. Öğrenci onu yeniden keşfetti.',
+   v:()=>svg(`<g class="drop"><circle cx="80" cy="158" r="24" fill="var(--ink)"/><circle cx="160" cy="173" r="9" fill="var(--q)"/>${feather(240,172)}</g><text class="t" x="70" y="24">Havasız ortamda hepsi birlikte</text>`)},
+  {m:[['ai','Bunu gerçekten sınamanın bir yolu olur muydu?'],['me','Havanın olmadığı bir yerde denemek gerek. Ay\'da mesela.']],c:'1971\'de Apollo 15 astronotu David Scott Ay\'da bir çekiç ile bir tüyü aynı anda bıraktı. İkisi yere birlikte değdi.',
+   v:()=>svg(`<circle cx="270" cy="40" r="16" fill="var(--sea)"/><text class="tm" x="246" y="74">Dünya</text><g class="drop"><rect x="92" y="150" width="8" height="30" fill="var(--mute)"/><rect x="82" y="142" width="28" height="12" rx="2" fill="var(--ink)"/>${feather(200,174)}</g><text class="t" x="14" y="24">Ay, 1971: çekiç ve tüy</text>`)}]};
+let lvl='orta';
+function drawTalk(i){
+  const S=TALK[lvl],chat=$('#chat');
+  chat.innerHTML=S.slice(0,i).map((s,k)=>s.m.map(([w,t])=>`<div class="msg ${w} ${k<i-1?'old':''}" ${k<i-1?'style="animation:none"':''}><small>${w==='me'?'Öğrenci':'Yapay zekâ'}</small>${t}</div>`).join('')).join('');
+  chat.scrollTop=chat.scrollHeight;
+  const v=$('#viz');v.innerHTML=S[i-1].v();v.style.animation='none';void v.offsetWidth;v.style.animation='';
+}
+/* ---------- 6: merdiven ---------- */
+const LAD=[['«2/5, yarımdan büyük mü, küçük mü?»','Önce yalnızca bir soru. Çoğu zaman bu yeter.'],
+ ['«Bir ipucu: yarım dilim ile üçte bir dilim aynı boyda mı?»','Hâlâ takıldıysan küçük bir ipucu. Yönü gösterir, yolu yürümez.'],
+ ['«Daha kolayını dene: 1/2 + 1/4. Çizerek göster.»','Benzer ama daha kolay bir örnek. Fikri burada yakalarsın.'],
+ ['«Paydaları 6\'da eşitleriz: 3/6 + 2/6 = 5/6. Şimdi sıra sende: 1/3 + 1/4?»','Üç denemeden sonra açıklama gelir. Ardından benzer bir soru, çünkü asıl sınav o.']];
+
+/* ---------- genel sahne motoru ---------- */
+const STAGES={
+ agora:{n:4,k:'Adım',caps:['Lakhes bir tanım veriyor ve bundan emin. Sokrates ona yanlış demiyor. İleri\'ye bas.','Sokrates tanıma uymayan bir örnek buluyor ve bunu soru olarak soruyor.','Lakhes kendi tanımıyla kendi cevabının çeliştiğini görüyor.','Sokrates hiçbir bilgi vermedi. Yalnızca doğru yere bir soru koydu.']},
+ roads:{n:4,k:'Adım',caps:['İki öğrenci aynı ödevle başlıyor: yarım ile üçte biri toplamak.','Soldaki yapay zekâ cevabı veriyor. Sağdaki bir soru soruyor.','Solda iş bitti: kopyala, yapıştır. Sağda düşünme işi öğrencide.','Bir hafta sonra sınav. Hangi yol öğrenciyi buna hazırladı?']},
+ moves:{n:5,k:'Hamle',caps:MOVES.map(m=>m[2]),on:i=>{const m=MOVES[i-1];$('#moveBox').innerHTML=`<h3>${m[0]}</h3><p class="ask">«${m[1]}»</p><p class="note">${m[2]}</p>`;$$('.stops button').forEach((b,k)=>b.classList.toggle('on',k===i-1))},capOf:i=>`Sorunun türü: <b>${MOVES[i-1][0].toLowerCase()}</b>. İleri'ye bas ya da bir hamleye dokun.`},
+ talk:{n:6,k:'Adım',capOf:i=>TALK[lvl][i-1].c,on:drawTalk},
+ ladder:{n:4,k:'Basamak',caps:LAD.map(l=>l[1]),on:i=>{$$('#ladder .rung').forEach((r,k)=>{r.classList.toggle('on',k===i-1);r.classList.toggle('done',k<i-1)});$('#say').textContent=LAD[i-1][0]}}
+};
+const go={};
+$$('.stage[data-stage]').forEach(el=>{
+  const cfg=STAGES[el.dataset.stage],ctl=$('.ctl',el),capEl=$('.cap',el);let i=1;
+  ctl.innerHTML=`<button class="prev">Geri</button><button class="next">İleri</button><span class="count"></span><span class="dots">${'<i></i>'.repeat(cfg.n)}</span>`;
+  const set=n=>{i=Math.max(1,Math.min(cfg.n,n));
+    $$('[data-s]',el).forEach(x=>x.classList.toggle('on',i>=+x.dataset.s));
+    $$('.dots i',el).forEach((d,k)=>d.classList.toggle('on',k===i-1));
+    $('.prev',el).disabled=i===1;const nx=$('.next',el);nx.textContent=i===cfg.n?'Baştan':'İleri';
+    $('.count',el).textContent=`${i} / ${cfg.n}`;
+    capEl.innerHTML=cap(cfg.k,i,cfg.capOf?cfg.capOf(i):cfg.caps[i-1]);
+    cfg.on&&cfg.on(i)};
+  $('.prev',el).onclick=()=>set(i-1);$('.next',el).onclick=()=>set(i===cfg.n?1:i+1);
+  el.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){set(i+1);e.preventDefault()}if(e.key==='ArrowLeft'){set(i-1);e.preventDefault()}});
+  go[el.dataset.stage]=set;set(1);
+});
+$$('.stops button').forEach(b=>b.onclick=()=>go.moves(+b.dataset.go));
+$$('.lvl button').forEach(b=>b.onclick=()=>{lvl=b.dataset.lvl;$$('.lvl button').forEach(x=>x.setAttribute('aria-pressed',x===b));go.talk(1)});
+
+/* ---------- oyun ---------- */
+const GAME=[['Cevap 5/6. Deftere yaz.',0,'Hazır cevap. Düşünecek bir şey bırakmıyor.'],
+ ['Sence paydaları neden eşitlememiz gerekiyor?',1,'Nedenini sana buldurmak istiyor: varsayımı sorgulama hamlesi.'],
+ ['Yanlış. Tekrar dene.',0,'Bu bir yargı. Nerede, neden yanlış olduğuna dair yön göstermiyor.'],
+ ['Bunu nereden biliyorsun?',1,'Kanıt isteme hamlesi. Kısa ama güçlü.'],
+ ['Bu kural her zaman işler mi? Bozan bir örnek bulabilir misin?',1,'Sonucu sınama hamlesi. Sokrates\'in Lakhes\'e yaptığı tam olarak bu.']];
+let right=0;
+$('#gameList').innerHTML=GAME.map((g,k)=>`<div class="gi" data-k="${k}"><q>${g[0]}</q><div class="bt"><button data-a="1">Sokratik</button><button data-a="0">Değil</button></div><div class="why"></div></div>`).join('');
+$('#gameList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('.gi');if(row.dataset.done)return;
+  const g=GAME[+row.dataset.k],ok=+b.dataset.a===g[1];row.dataset.done=1;b.classList.add(ok?'ok':'bad');
+  if(!ok)$(`button[data-a="${g[1]}"]`,row).classList.add('ok');else right++;
+  $('.why',row).textContent=(ok?'Doğru. ':'Tam değil. ')+g[2];$('#score').textContent=`${right} / 5 doğru`};
+
+/* ---------- istem ---------- */
+const QUICK=[
+ d=>`Aşağıya çözdüğüm bir ${d.ders} sorusunu yapıştıracağım. Ben bir ${d.lvl} öğrencisiyim.\nÇözümüm doğruysa yalnızca "doğru" de ve neden doğru olduğunu bana sor.\nHata varsa hatayı söyleme, doğru cevabı da verme. Hatamı kendim fark edeceğim tek bir soru sor ve cevabımı bekle.\n\nSorum ve çözümüm:\n[buraya yapıştır]`,
+ d=>`Ben bir ${d.lvl} öğrencisiyim. ${d.ders} dersinde "${d.konu}" konusundan sınava hazırlanıyorum.\nBeni sorgula: her seferinde tek bir soru sor, kolaydan zora git ve cevabımı bekle.\nCevabım eksikse eksiği söyleme; "neden?" ya da "bir örnek verir misin?" gibi sorularla beni tamamlamaya yönlendir.\nBeş sorunun sonunda hangi noktaları iyi bildiğimi, hangilerini tekrar etmem gerektiğini kısaca yaz.`,
+ d=>`Ben bir ${d.lvl} öğrencisiyim. "${d.konu}" hakkında bir görüşüm var ve onu savunacağım.\nSen Sokrates gibi davran: görüşümü önce kendi sözlerinle özetle, sonra her seferinde tek bir soruyla varsayımlarımı, kanıtlarımı ve karşı örnekleri sorgula.\nBana kendi görüşünü söyleme ve yazıyı benim yerime yazma. Sonunda argümanımın en zayıf halkasını sor.\n\nGörüşüm:\n[buraya yaz]`];
+let mode=-1;
+function build(){
+  const d={lvl:$('#fLvl').value,ders:$('#fDers').value.trim()||'[ders]',konu:$('#fKonu').value.trim()||'[konu]'};
+  $('#prompt').value=mode>=0?QUICK[mode](d):
+`Sen benim Sokratik çalışma arkadaşımsın. Ben bir ${d.lvl} öğrencisiyim ve ${d.ders} dersinde "${d.konu}" konusunu öğrenmek istiyorum.
+
+Kurallar:
+1. Bana cevabı doğrudan verme. Her seferinde tek bir soru sor ve cevabımı bekle.
+2. Önce bu konuda ne bildiğimi sor, oradan başla.
+3. Yanlış yaptığımda "yanlış" deyip geçme. Hatamı kendim fark edeceğim bir soru sor.
+4. Takılırsam önce küçük bir ipucu ver. Yine olmazsa benzer ama daha kolay bir örnek göster.
+5. Üç denemeden sonra hâlâ çözemezsem çözümü adım adım açıkla, sonra benzer bir soruyu bana sor.
+6. Sonunda öğrendiğimi kendi cümlelerimle özetlememi iste.
+
+Dilin sade ve ${d.lvl} seviyesine uygun olsun.`;
+}
+['fLvl','fDers','fKonu'].forEach(id=>$('#'+id).addEventListener('input',build));
+$$('#quick button').forEach(b=>b.onclick=()=>{mode=mode===+b.dataset.q?-1:+b.dataset.q;$$('#quick button').forEach(x=>x.style.borderColor=(+x.dataset.q===mode)?'var(--q)':'');$('#said').textContent=mode>=0?'Hazır istem seçildi. Aynı düğmeye tekrar basarsan ana isteme dönersin.':'';build()});
+$('#copyBtn').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);$('#said').textContent='Kopyalandı. Yapay zekâ sohbetine ilk mesaj olarak yapıştır.'}catch(e){t.focus();t.select();$('#said').textContent='Metin seçildi. Ctrl+C (ya da uzun basıp Kopyala) ile kopyala.'}};
+build();
+
+/* ---------- menü ---------- */
+const links=$$('#chNav a');
+links.forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});$$('.ch').forEach(s=>io.observe(s))}
+</script>
+</body>
+</html>
