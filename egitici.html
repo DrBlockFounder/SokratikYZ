@@ -151,7 +151,9 @@ code{background:var(--surf);border:1px solid var(--line);border-radius:5px;paddi
   <p><a href="index.html">Ders 1</a> · <a href="ders2.html">Ders 2</a></p>
   <p class="by">Hazırlayan: Doç. Dr. Enis Karaarslan · <a href="https://www.linkedin.com/company/105439828/">MSKÜ DTCS Lab</a>. Ders planları öneridir; kendi öğretim programınızdaki kazanımlarla ve okulunuzun kurallarıyla eşleştirerek kullanın.</p>
 </div></footer>
+<link rel="stylesheet" href="mobile.css">
 <script>
+document.querySelectorAll('.tw table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=h[i]}))});
 document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
 </script>
 </body>
